@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LoveToConvert Post Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<script>
+/* =====================================================================
+   POST DATA — n8n har roz ye object replace karta hai
+   ===================================================================== */
+window.__POST__ = window.__POST__ || {
+  platform: "instagram",
+  headline_words: ["JPG", "to", "PDF"],
+  subheadline: "Convert JPG Images to PDF Online for Free",
+  badges: ["FAST", "SECURE", "EASY TO USE"],
+  from_label: "JPG",
+  to_label: "PDF",
+  features: [
+    { icon: "images",   title: "Convert Multiple", sub: "JPGs to One PDF" },
+    { icon: "shield",   title: "100% Secure",      sub: "Your Files are Safe" },
+    { icon: "bolt",     title: "Super Fast",       sub: "Conversion" },
+    { icon: "gift",     title: "100% Free",        sub: "to Use" },
+    { icon: "devices",  title: "Works on Any",     sub: "Device" }
+  ],
+  checklist: [
+    "No Signup Required",
+    "High Quality PDF Output",
+    "Works on Windows, Mac, Android & iOS",
+    "Perfect for Students, Professionals & Businesses"
+  ],
+  footer_items: ["No Sign up Required", "Your Files are Safe", "High Quality Output"],
+  script_note: "One Tool. Multiple Possibilities.",
+  url: "lovetoconvert.com/jpg-to-pdf",
+  theme: "red",
+  // logo_url: "https://lovetoconvert.com/logo.png",  // apni asli logo file ka URL yahan
+  logo_url: ""
+};
+</script>
+<style>
+/* ===================== BRAND TOKENS ===================== */
+:root{
+  --red:#E53935;          /* aapke logo ki exact red */
+  --red-dark:#C62828;
+  --red-soft:#FDECEC;
+  --blue:#0A5CF7;
+  --blue-dark:#0742BC;
+  --blue-soft:#E6EEFE;
+  --navy:#0F1A26;
+  --ink:#1F2A37;
+  --muted:#5A6675;
+  --line:#E6E9EE;
+  --bg:#F7F8FA;
+  --accent:var(--red);
+  --accent-dark:var(--red-dark);
+  --accent-soft:var(--red-soft);
+}
+[data-theme="blue"]{ --accent:var(--blue); --accent-dark:var(--blue-dark); --accent-soft:var(--blue-soft); }
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#8a8a8a}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+
+#canvas{
+  position:relative; overflow:hidden; background:var(--bg);
+  margin:0 auto; display:flex; flex-direction:column;
+}
+
+/* ===================== DECORATION ===================== */
+.swoosh{position:absolute;background:var(--accent);border-radius:50%;z-index:0}
+.swoosh.tr{
+  width:calc(var(--w) * 0.62); height:calc(var(--w) * 0.62);
+  top:calc(var(--w) * -0.42); right:calc(var(--w) * -0.26);
+}
+.swoosh.soft{
+  background:var(--accent-soft); width:calc(var(--w)*0.62); height:calc(var(--w)*0.62);
+  bottom:calc(var(--w)*-0.44); left:calc(var(--w)*-0.34);
+}
+.dots{
+  position:absolute; z-index:1; opacity:.85;
+  background-image:radial-gradient(currentColor calc(var(--u)*0.10), transparent calc(var(--u)*0.11));
+  background-size:calc(var(--u)*0.62) calc(var(--u)*0.62);
+}
+
+/* ===================== LOGO ===================== */
+.logo{display:flex;align-items:center;gap:calc(var(--u)*0.42);z-index:5;position:relative}
+.logo-mark{
+  width:calc(var(--u)*1.62); height:calc(var(--u)*1.62);
+  border-radius:17.5%; background:var(--accent);
+  display:block;flex:none;overflow:hidden;
+  box-shadow:0 calc(var(--u)*0.12) calc(var(--u)*0.35) rgba(198,40,40,.26);
+}
+/* Glyph poore 512px canvas ka hai (transparent padding ke saath) -
+   isliye 100% par rakhne se proportions bilkul original jaise rehte hain */
+.logo-mark img{width:100%;height:100%;display:block}
+.w-body .logo-mark{width:calc(var(--u)*1.30);height:calc(var(--u)*1.30)}
+.logo-img{width:calc(var(--u)*1.62);height:calc(var(--u)*1.62);object-fit:contain;flex:none;border-radius:calc(var(--u)*0.30)}
+.w-body .logo-img{width:calc(var(--u)*1.30);height:calc(var(--u)*1.30)}
+.logo-name{font-weight:800;color:var(--navy);font-size:calc(var(--u)*1.30);letter-spacing:-.02em;line-height:1}
+.logo-name em{font-style:normal;color:var(--accent)}
+.logo-tag{
+  font-weight:600;font-size:calc(var(--u)*0.42);letter-spacing:calc(var(--u)*0.14);
+  color:var(--muted);text-transform:uppercase;margin-top:calc(var(--u)*0.16)
+}
+
+/* ===================== HEADLINE ===================== */
+.headline{
+  font-weight:900;color:var(--navy);line-height:.92;letter-spacing:-.035em;
+  text-transform:uppercase;z-index:5;position:relative;font-size:1em;
+}
+.headline .hl-accent{color:var(--accent)}
+.headline .hl-join{font-size:.58em;letter-spacing:-.01em}
+.sub{
+  font-weight:600;color:var(--ink);line-height:1.28;z-index:5;position:relative;
+}
+.sub b{color:var(--accent);font-weight:800}
+.badges{display:flex;gap:calc(var(--u)*0.28);z-index:5;position:relative;flex-wrap:wrap}
+.badge{
+  background:var(--accent);color:#fff;font-weight:700;text-transform:uppercase;
+  padding:calc(var(--u)*0.30) calc(var(--u)*0.62); border-radius:calc(var(--u)*0.18);
+  font-size:calc(var(--u)*0.52); letter-spacing:calc(var(--u)*0.05);
+}
+.badge.dark{background:var(--navy)}
+
+/* ===================== FILE VISUAL ===================== */
+.visual{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*0.55);z-index:5;position:relative}
+.filecard{
+  overflow:hidden;
+  position:relative;background:#fff;border-radius:calc(var(--u)*0.42);
+  box-shadow:0 calc(var(--u)*0.22) calc(var(--u)*0.85) rgba(15,26,38,.16);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(var(--u)*0.55); flex:none;
+}
+.filecard .fold{
+  position:absolute;top:0;right:0;width:26%;height:26%;
+  background:linear-gradient(225deg,var(--fold,#E8151C) 50%, transparent 50%);
+  border-top-right-radius:calc(var(--u)*0.42);
+}
+.thumb{
+  width:100%;flex:1;border-radius:calc(var(--u)*0.22);overflow:hidden;
+  display:flex;align-items:flex-end;position:relative;background:#BFE3FA;min-height:0;
+}
+.thumb .sun{position:absolute;top:14%;right:18%;width:22%;padding-bottom:22%;border-radius:50%;background:#FFD23F}
+.thumb .hill{position:absolute;bottom:0;left:0;width:100%;height:58%;
+  background:linear-gradient(180deg,#3E7CC4 0%, #2F63A6 100%);
+  clip-path:polygon(0 55%, 26% 12%, 48% 52%, 68% 22%, 100% 62%, 100% 100%, 0 100%);}
+.thumb .grass{position:absolute;bottom:0;left:0;width:100%;height:30%;background:#4CAF50;
+  clip-path:polygon(0 45%, 30% 18%, 60% 48%, 100% 20%, 100% 100%, 0 100%);}
+.doclines{width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*0.22);padding:0 calc(var(--u)*0.15)}
+.doclines i{display:block;height:calc(var(--u)*0.20);border-radius:99px;background:#FBD5D7}
+.doclines i:nth-child(2){width:78%}
+.doclines i:nth-child(3){width:88%}
+.acro{
+  width:100%;flex:1;display:flex;align-items:center;justify-content:center;
+  border-radius:calc(var(--u)*0.22);
+}
+.acro span{font-weight:900;color:#fff;letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
+.flabel{
+  margin-top:calc(var(--u)*0.42); color:#fff;font-weight:800;letter-spacing:.01em;
+  padding:calc(var(--u)*0.22) calc(var(--u)*0.62);border-radius:calc(var(--u)*0.20);
+  font-size:calc(var(--u)*0.72);
+  max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:none;
+}
+.filecard.solo{justify-content:center}
+.solo-ico{display:flex;align-items:center;justify-content:center}
+.solo-ico svg{width:100%;height:100%;fill:var(--accent)}
+.chev{display:flex;gap:calc(var(--u)*0.10);align-items:center;flex:none}
+.chev svg{width:calc(var(--u)*0.80);height:calc(var(--u)*0.80);fill:var(--accent)}
+.chev svg:nth-child(2){opacity:.62}
+.chev svg:nth-child(3){opacity:.32}
+
+/* ===================== FEATURE PILLS ===================== */
+.features{
+  background:#fff;border-radius:calc(var(--u)*0.55);z-index:5;position:relative;
+  box-shadow:0 calc(var(--u)*0.18) calc(var(--u)*0.70) rgba(15,26,38,.08);
+  display:flex;align-items:stretch;
+}
+.feat{
+  flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:calc(var(--u)*0.50) calc(var(--u)*0.16); gap:calc(var(--u)*0.20);
+  border-right:1px solid var(--line);
+}
+.feat:last-child{border-right:0}
+.feat-ico{
+  width:calc(var(--u)*1.55);height:calc(var(--u)*1.55);border-radius:50%;
+  background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none;
+}
+.feat-ico svg{width:52%;height:52%;fill:var(--accent)}
+.feat-t{font-weight:700;color:var(--navy);font-size:calc(var(--u)*0.52);line-height:1.25}
+.feat-s{font-weight:500;color:var(--muted);font-size:calc(var(--u)*0.48);line-height:1.25}
+
+/* ===================== CHECKLIST ===================== */
+.checks{display:flex;flex-direction:column;gap:calc(var(--u)*0.34);z-index:5;position:relative}
+.check{display:flex;align-items:center;gap:calc(var(--u)*0.42)}
+.check-ico{
+  width:calc(var(--u)*0.95);height:calc(var(--u)*0.95);border-radius:50%;
+  background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;
+}
+.check-ico svg{width:56%;height:56%;fill:#fff}
+.check span{font-weight:600;color:var(--navy);font-size:calc(var(--u)*0.56);line-height:1.3}
+
+/* ===================== SCRIPT NOTE ===================== */
+.script{font-family:'Caveat',cursive;font-weight:700;line-height:1.05}
+
+/* ===================== FOOTER ===================== */
+.footer{
+  position:relative;z-index:6;background:var(--navy);display:flex;align-items:center;
+  justify-content:center;gap:calc(var(--u)*0.7);flex:none;
+  padding:0 calc(var(--u)*0.9); overflow:hidden;
+}
+.footer.split{background:var(--accent)}
+.fitem{display:flex;align-items:center;gap:calc(var(--u)*0.30);color:#fff;font-weight:600;font-size:calc(var(--u)*0.50);white-space:nowrap}
+.fitem svg{width:calc(var(--u)*0.68);height:calc(var(--u)*0.68);fill:#fff;flex:none}
+.fdiv{width:1px;background:rgba(255,255,255,.25);align-self:stretch;margin:calc(var(--u)*0.42) 0}
+.cta{
+  flex:none;display:flex;align-items:center;gap:calc(var(--u)*0.42);background:#fff;
+  border-radius:99px;padding:calc(var(--u)*0.30) calc(var(--u)*0.80) calc(var(--u)*0.30) calc(var(--u)*0.30);
+}
+.cta-globe{
+  width:calc(var(--u)*1.05);height:calc(var(--u)*1.05);border-radius:50%;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.cta-globe svg{width:60%;height:60%;fill:#fff}
+.cta-url{font-weight:800;color:var(--navy);font-size:calc(var(--u)*0.66);letter-spacing:-.01em;white-space:nowrap}
+.cta-url b{color:var(--accent)}
+
+/* ===================== LAYOUT: VERTICAL ===================== */
+.v-body{
+  flex:1;display:flex;flex-direction:column;position:relative;z-index:4;min-height:0;
+  padding:calc(var(--u)*1.0) calc(var(--u)*1.1) calc(var(--u)*0.75);
+  gap:calc(var(--u)*0.55);
+}
+.v-top{display:flex;align-items:center;gap:calc(var(--u)*0.7)}
+.v-headwrap{display:flex;flex-direction:column;gap:calc(var(--u)*0.50);min-width:0;max-width:64%}
+.v-visual{display:flex;justify-content:center;min-width:0}
+.v-body .sub{font-size:calc(var(--u)*0.72)}
+.v-cta{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*0.6);z-index:5;position:relative}
+.v-fill{flex:1;min-height:0}
+
+/* ===================== LAYOUT: WIDE ===================== */
+.w-body{
+  flex:1;display:flex;flex-direction:column;position:relative;z-index:4;min-height:0;
+  padding:calc(var(--u)*0.8) calc(var(--u)*1.0);
+  gap:calc(var(--u)*0.5);
+  justify-content:center;
+}
+.w-row{display:flex;align-items:center;gap:calc(var(--u)*0.7)}
+.w-left{flex:1.28;display:flex;flex-direction:column;gap:calc(var(--u)*0.42);min-width:0}
+.w-right{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-width:0}
+.w-body .sub{font-size:calc(var(--u)*0.60)}
+.w-body .badge{padding:calc(var(--u)*0.24) calc(var(--u)*0.50);font-size:calc(var(--u)*0.44)}
+.w-body .logo-mark{width:calc(var(--u)*1.30);height:calc(var(--u)*1.30);border-radius:calc(var(--u)*0.32)}
+.w-body .logo-name{font-size:calc(var(--u)*1.05)}
+.w-body .logo-tag{font-size:calc(var(--u)*0.36)}
+.w-body .features{box-shadow:none;background:transparent;flex:none}
+.w-body .feat{padding:calc(var(--u)*0.10) calc(var(--u)*0.10);gap:calc(var(--u)*0.16)}
+.w-body .feat-ico{width:calc(var(--u)*1.05);height:calc(var(--u)*1.05)}
+.w-body .feat-t{font-size:calc(var(--u)*0.42)}
+.w-body .feat-s{font-size:calc(var(--u)*0.39)}
+.footer.compact .cta{padding:calc(var(--u)*0.20) calc(var(--u)*0.60) calc(var(--u)*0.20) calc(var(--u)*0.20)}
+.footer.compact .cta-globe{width:calc(var(--u)*0.85);height:calc(var(--u)*0.85)}
+.footer.compact .cta-url{font-size:calc(var(--u)*0.54)}
+.footer.compact .fitem{font-size:calc(var(--u)*0.48)}
+.footer.compact .fitem svg{width:calc(var(--u)*0.62);height:calc(var(--u)*0.62)}
+</style>
+</head>
+<body>
+<div id="canvas"></div>
+
+<script>
+/* ===================== BRAND LOGO (aapki asli logo file, embedded) =====================
+   Ye glyph aapke bheje hue logo se nikala gaya hai. Rounded square ka colour theme se
+   aata hai (red ya blue), glyph hamesha safed rehta hai - isliye dono themes me sahi lagta hai. */
+const LOGO_GLYPH = 'data:image/png;base64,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';
+
+/* ===================== ICON SET (inline SVG) ===================== */
+const ICONS = {
+  bolt:'<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13l0-8z"/></svg>',
+  shield:'<svg viewBox="0 0 24 24"><path d="M12 1.7l8 3.2v6.3c0 5-3.4 9.4-8 10.9-4.6-1.5-8-5.9-8-10.9V4.9l8-3.2zm0 6.1a2.2 2.2 0 00-1 4.2v2a1 1 0 002 0v-2a2.2 2.2 0 00-1-4.2z"/></svg>',
+  gift:'<svg viewBox="0 0 24 24"><path d="M20 7h-2.2a3 3 0 00-4.3-4L12 4.3 10.5 3a3 3 0 00-4.3 4H4a1 1 0 00-1 1v3a1 1 0 001 1h7V9h2v3h7a1 1 0 001-1V8a1 1 0 00-1-1zM4 14h7v7H5a1 1 0 01-1-1v-6zm9 0h7v6a1 1 0 01-1 1h-6v-7z"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M9.6 17.2l-5-5 1.8-1.8 3.2 3.2 8-8L19.4 7.4z"/></svg>',
+  checkcircle:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1 14.4l-4-4 1.6-1.6 2.4 2.4 5.4-5.4L18 9.4z"/></svg>',
+  devices:'<svg viewBox="0 0 24 24"><path d="M3 4h14a1 1 0 011 1v3h-2V6H4v8h6v2H8v2h3v2H5v-2h1v-2H3a1 1 0 01-1-1V5a1 1 0 011-1zm13 6h5a1 1 0 011 1v9a1 1 0 01-1 1h-5a1 1 0 01-1-1v-9a1 1 0 011-1zm.8 2v6.5h3.4V12h-3.4z"/></svg>',
+  images:'<svg viewBox="0 0 24 24"><path d="M7 3h13a1 1 0 011 1v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1zm1 2v8.2l3.1-3.1 2.6 2.6 3.4-3.7L19 11V5H8zM4 7v13h13v-2H6V7H4z"/></svg>',
+  speed:'<svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 018.5 12H3.5A9 9 0 0112 4zm4.3 4.6l-4 3.2a1.6 1.6 0 101.1 1.6l2.9-4.8z"/></svg>',
+  lock:'<svg viewBox="0 0 24 24"><path d="M12 2a4.5 4.5 0 014.5 4.5V9H18a1 1 0 011 1v10a1 1 0 01-1 1H6a1 1 0 01-1-1V10a1 1 0 011-1h1.5V6.5A4.5 4.5 0 0112 2zm0 2.2a2.3 2.3 0 00-2.3 2.3V9h4.6V6.5A2.3 2.3 0 0012 4.2z"/></svg>',
+  globe:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.6a13 13 0 00-1.4-3.4A8 8 0 0118.9 8zM12 4.2c.7 1 1.3 2.2 1.7 3.8h-3.4c.4-1.6 1-2.8 1.7-3.8zM4.3 14a8 8 0 010-4h3a17 17 0 000 4h-3zm.8 2h2.6c.3 1.2.8 2.4 1.4 3.4A8 8 0 015.1 16zm2.6-8H5.1a8 8 0 014-3.4A13 13 0 007.7 8zM12 19.8c-.7-1-1.3-2.2-1.7-3.8h3.4c-.4 1.6-1 2.8-1.7 3.8zM14.1 14H9.9a15 15 0 010-4h4.2a15 15 0 010 4zm.8 5.4c.6-1 1.1-2.2 1.4-3.4h2.6a8 8 0 01-4 3.4zm2.1-5.4a17 17 0 000-4h3a8 8 0 010 4h-3z"/></svg>',
+  infinity:'<svg viewBox="0 0 24 24"><path d="M6.5 7a5 5 0 013.6 1.5L12 10.4l1.9-1.9A5 5 0 1117.5 17a5 5 0 01-3.6-1.5L12 13.6l-1.9 1.9A5 5 0 116.5 7zm0 2.4a2.6 2.6 0 100 5.2 2.6 2.6 0 001.8-.8l1.8-1.8-1.8-1.8a2.6 2.6 0 00-1.8-.8zm11 0a2.6 2.6 0 00-1.8.8L13.9 12l1.8 1.8a2.6 2.6 0 10 1.8-4.4z"/></svg>',
+  user:'<svg viewBox="0 0 24 24"><path d="M12 3a4.2 4.2 0 110 8.4A4.2 4.2 0 0112 3zm0 10.2c4.1 0 7.5 2.1 7.5 4.6V21h-15v-3.2c0-2.5 3.4-4.6 7.5-4.6z"/></svg>',
+  scissors:'<svg viewBox="0 0 24 24"><path d="M9.6 4.5l4.2 6.7 1.6-2.5 4.6 7.3a3.1 3.1 0 11-1.7 1.1l-3.5-5.5-.9 1.5 1.6 2.6a3.1 3.1 0 11-1.7 1.1l-1.3-2.1-1.3 2.1a3.1 3.1 0 11-1.7-1.1l1.6-2.6-4.4-7A3.1 3.1 0 119 6zM6.9 5.2a1.1 1.1 0 100 2.2 1.1 1.1 0 000-2.2zM8.4 18a1.1 1.1 0 100 2.2A1.1 1.1 0 008.4 18zm7.2 0a1.1 1.1 0 100 2.2 1.1 1.1 0 000-2.2z"/></svg>',
+  merge:'<svg viewBox="0 0 24 24"><path d="M5 3h7l4 4v3h-2V8h-4V5H7v9H5V3zm4 6h10a1 1 0 011 1v10a1 1 0 01-1 1H9a1 1 0 01-1-1V10a1 1 0 011-1zm1 2v8h8v-8h-8z"/></svg>',
+  doc:'<svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v14a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1zm7 2v4h4l-4-4zM8 12h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>',
+  key:'<svg viewBox="0 0 24 24"><path d="M14.5 3a6.5 6.5 0 11-6.1 8.7L3 17.1V21h3.9l1.4-1.4v-2h2v-2h2l1-1a6.5 6.5 0 011.2-11.6zM16 6.4a1.7 1.7 0 100 3.4 1.7 1.7 0 000-3.4z"/></svg>',
+  crop:'<svg viewBox="0 0 24 24"><path d="M7 2h2v3h8a2 2 0 012 2v8h3v2h-3v5h-2v-5H7a2 2 0 01-2-2V7H2V5h3V2zm2 5v8h8V7H9z"/></svg>'
+};
+
+/* Format label colors, references se */
+const FORMAT_COLORS = {
+  PDF:'#E8151C', JPG:'#28A745', JPEG:'#28A745', PNG:'#28A745', WEBP:'#28A745',
+  AVIF:'#28A745', BMP:'#28A745', TIFF:'#28A745', GIF:'#28A745', HEIC:'#28A745',
+  PSD:'#1E6FD9', AI:'#F0871C', SVG:'#7A4FE0', EPS:'#7A4FE0',
+  WORD:'#2B579A', EXCEL:'#1D6F42', POWERPOINT:'#D24726',
+  HTML:'#E44D26', JSON:'#616A75', MP3:'#F0871C', MP4:'#F0871C'
+};
+// Card badge par lamba naam fit nahi hota - short form dikhao
+const SHORT_LABEL = {
+  POWERPOINT:'PPT', EXCEL:'XLSX', WORD:'DOCX', ARCHIVE:'ZIP', IMAGE:'IMG',
+  'PDF/A':'PDF-A', SPREADSHEET:'XLS', DOCUMENT:'DOC'
+};
+const IMAGE_FORMATS = ['JPG','JPEG','PNG','WEBP','AVIF','BMP','TIFF','GIF','HEIC','IMAGE'];
+
+const SIZES = {
+  instagram:{ w:1080, h:1350, layout:'vertical' },
+  pinterest:{ w:1000, h:1500, layout:'vertical' },
+  linkedin: { w:1200, h:627,  layout:'wide' },
+  facebook: { w:1200, h:630,  layout:'wide' }
+};
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function ico(name){ return ICONS[name] || ICONS.check; }
+
+function logoBlock(){
+  const d = window.__POST__ || {};
+  // Agar aap apni asli logo file ka URL dein to wahi use hogi, warna neeche wala SVG mark
+  const mark = d.logo_url
+    ? `<img class="logo-img" src="${esc(d.logo_url)}" alt="">`
+    : `<div class="logo-mark"><img src="${LOGO_GLYPH}" alt=""></div>`;
+  return `<div class="logo">
+    ${mark}
+    <div>
+      <div class="logo-name">Love<em>To</em>Convert</div>
+      <div class="logo-tag">Free Online Tools</div>
+    </div>
+  </div>`;
+}
+
+function headlineBlock(words){
+  const w = (words||[]).map(x=>String(x));
+  const last = w.length - 1;
+  return `<div class="headline">` + w.map((x,i)=>{
+    const low = x.toLowerCase();
+    if(low==='to'||low==='&'||low==='and') return `<span class="hl-join">${esc(x.toUpperCase())}</span> `;
+    const cls = (i===last && w.length>1) ? 'hl-accent' : '';
+    return `<span class="${cls}">${esc(x.toUpperCase())}</span> `;
+  }).join('') + `</div>`;
+}
+
+function fileCard(label, u, side){
+  const L0 = String(label||'FILE').toUpperCase();
+  const L = SHORT_LABEL[L0] || (L0.length > 6 ? L0.slice(0,5) : L0);
+  const color = FORMAT_COLORS[L0] || FORMAT_COLORS[L] || '#0F1A26';
+  const isImg = IMAGE_FORMATS.includes(L0);
+  // badge ka font length ke hisaab se chhota ho, warna card se bahar nikal jata hai
+  const lblSize = side * 0.17 * Math.min(1, 4 / Math.max(4, L.length));
+  let inner;
+  if(isImg){
+    inner = `<div class="thumb"><div class="sun"></div><div class="hill"></div><div class="grass"></div></div>`;
+  } else if (L === 'PDF' || L === 'WORD' || L === 'EXCEL') {
+    inner = `<div class="doclines"><i></i><i></i><i></i><i></i></div>`;
+  } else {
+    inner = `<div class="acro" style="background:${color}1A"><span style="color:${color};font-size:${side*0.34*Math.min(1,3/Math.max(3,L.length))}px">${esc(L)}</span></div>`;
+  }
+  return `<div class="filecard" style="width:${side}px;height:${side*1.18}px;--fold:${color};padding:${side*0.09}px;border-radius:${side*0.10}px">
+      <div class="fold"></div>
+      ${inner}
+      <div class="flabel" style="background:${color};font-size:${lblSize}px;margin-top:${side*0.09}px;padding:${side*0.05}px ${side*0.13}px;border-radius:${side*0.055}px">${esc(L)}</div>
+    </div>`;
+}
+
+/* colW = jitni jagah available hai; cards usi ke hisaab se shrink hote hain */
+function visualBlock(from, to, u, colW, iconName){
+  // Agar conversion nahi hai (jaise Password Generator) to sirf ek bara icon card
+  if(!to || !from || String(to).toUpperCase() === String(from).toUpperCase()){
+    const side = colW * 0.52;
+    return `<div class="visual" style="width:${colW}px">
+      <div class="filecard solo" style="width:${side}px;height:${side}px;border-radius:${side*0.16}px">
+        <div class="solo-ico" style="width:${side*0.52}px;height:${side*0.52}px">${ico(iconName||'key')}</div>
+        <div class="flabel" style="background:var(--accent);font-size:${side*0.11}px;margin-top:${side*0.08}px;padding:${side*0.035}px ${side*0.11}px;border-radius:${side*0.04}px">${esc(String(from||'TOOL').toUpperCase())}</div>
+      </div>
+    </div>`;
+  }
+  const chevW = u * 1.9;
+  const side = Math.max(u*3, (colW - chevW) / 2 - u*0.30);
+  const arrow = '<svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8-2-2 6-6-6-6z"/></svg>';
+  return `<div class="visual" style="width:${colW}px;gap:${u*0.3}px">
+    ${fileCard(from,u,side)}
+    <div class="chev" style="width:${chevW}px;justify-content:center">${arrow}${arrow}${arrow}</div>
+    ${fileCard(to,u,side)}
+  </div>`;
+}
+
+function featuresBlock(feats){
+  return `<div class="features">` + (feats||[]).slice(0,5).map(f=>`
+    <div class="feat">
+      <div class="feat-ico">${ico(f.icon)}</div>
+      <div>
+        <div class="feat-t">${esc(f.title)}</div>
+        <div class="feat-s">${esc(f.sub)}</div>
+      </div>
+    </div>`).join('') + `</div>`;
+}
+
+function checksBlock(items){
+  return `<div class="checks">` + (items||[]).slice(0,3).map(t=>`
+    <div class="check"><div class="check-ico">${ICONS.check}</div><span>${esc(t)}</span></div>
+  `).join('') + `</div>`;
+}
+
+function ctaBlock(url){
+  const parts = String(url||'').split('/');
+  const host = parts.shift();
+  const path = parts.length ? '/' + parts.join('/') : '';
+  return `<div class="cta">
+    <div class="cta-globe">${ICONS.globe}</div>
+    <div class="cta-url">${esc(host)}<b>${esc(path)}</b></div>
+  </div>`;
+}
+
+function footerBlock(items, u){
+  const parts = (items||[]).slice(0,3).map(t=>
+    `<div class="fitem">${ICONS.checkcircle}<span>${esc(t)}</span></div>`
+  );
+  return `<div class="footer" style="height:${u*2.55}px">${parts.join('<div class="fdiv"></div>')}</div>`;
+}
+
+/* ===================== RENDER ===================== */
+function render(){
+  const d = window.__POST__;
+  const size = SIZES[d.platform] || SIZES.instagram;
+  const W = size.w, H = size.h;
+  const u = W / 22;                       // base unit — sab kuch isi se scale hota hai
+  const c = document.getElementById('canvas');
+
+  c.style.width = W + 'px';
+  c.style.height = H + 'px';
+  c.style.setProperty('--w', W + 'px');
+  c.style.setProperty('--u', u + 'px');
+  c.dataset.theme = d.theme === 'blue' ? 'blue' : 'red';
+
+  const deco = `
+    <div class="swoosh tr"></div>
+    <div class="swoosh soft"></div>
+    ${size.layout==='vertical'
+      ? `<div class="dots" style="color:var(--accent);top:${u*0.9}px;right:${u*0.9}px;width:${u*3.4}px;height:${u*2.0}px;opacity:.55"></div>
+         <div class="dots" style="color:var(--accent);bottom:${u*4.6}px;right:${u*1.0}px;width:${u*2.6}px;height:${u*1.7}px;opacity:.35"></div>`
+      : `<div class="dots" style="color:var(--accent);top:${u*0.7}px;right:${u*0.7}px;width:${u*2.4}px;height:${u*1.5}px;opacity:.45"></div>`}
+  `;
+
+  // Headline auto-fit: sabse lambe word ke hisaab se font size
+  const words = (d.headline_words||[]).map(String);
+  const longest = words.reduce((m,x)=>Math.max(m, x.length), 1);
+  const badges = (d.badges||[]).map((b,i)=>`<span class="badge${i%2?' dark':''}">${esc(b)}</span>`).join('');
+
+  if(size.layout === 'vertical'){
+    const boxW = W * 0.64;                                  // headline column ki width
+    const hSize = Math.min(W*0.155, boxW / (longest*0.60));
+    c.innerHTML = deco + `
+      <div class="v-body">
+        ${logoBlock()}
+        <div class="v-headwrap">
+          <div style="font-size:${hSize}px">${headlineBlock(words)}</div>
+          <div class="sub">${esc(d.subheadline)}</div>
+          <div class="badges">${badges}</div>
+        </div>
+        <div class="v-fill"></div>
+        <div class="v-visual">${visualBlock(d.from_label, d.to_label, u, W*0.62, d.tool_icon)}</div>
+        <div class="v-fill"></div>
+        ${featuresBlock(d.features)}
+        ${checksBlock(d.checklist)}
+        <div class="v-fill"></div>
+        <div class="v-cta">
+          ${ctaBlock(d.url)}
+          <div class="script" style="color:var(--accent);font-size:${u*0.92}px;text-align:right;max-width:38%">${esc(d.script_note)}</div>
+        </div>
+      </div>
+      ${footerBlock(d.footer_items, u)}
+    `;
+  } else {
+    const boxW = W * 0.46;
+    const hSize = Math.min(W*0.100, boxW / (longest*0.60));
+    const fitems = (d.footer_items||[]).slice(0,1).map(t=>
+      `<div class="fitem">${ICONS.checkcircle}<span>${esc(t)}</span></div>`
+    ).join('<div class="fdiv"></div>');
+    c.innerHTML = deco + `
+      <div class="w-body">
+        <div class="w-row">
+          <div class="w-left">
+            ${logoBlock()}
+            <div style="font-size:${hSize}px">${headlineBlock(words)}</div>
+            <div class="sub">${esc(d.subheadline)}</div>
+            <div class="badges">${badges}</div>
+          </div>
+          <div class="w-right">
+            ${visualBlock(d.from_label, d.to_label, u, W*0.40, d.tool_icon)}
+          </div>
+        </div>
+      </div>
+      <div class="footer compact" style="height:${u*1.7}px">
+        ${ctaBlock(d.url)}
+        <div class="fdiv"></div>
+        ${fitems}
+      </div>
+    `;
+  }
+
+  // ---- Auto-fit: content canvas me fit hona chahiye, chahe tool ka naam lamba ho ----
+  const bodyEl = c.querySelector('.v-body, .w-body');
+  const over = () => bodyEl && bodyEl.scrollHeight > bodyEl.offsetHeight + 1;
+  if (bodyEl) {
+    // 1) checklist ke items ek ek kar ke hatao (chhoti canvas par ye khud nikal jayegi)
+    const checks = bodyEl.querySelector('.checks');
+    if (checks) {
+      while (over() && checks.children.length) checks.removeChild(checks.lastElementChild);
+      if (!checks.children.length) checks.remove();
+    }
+    // 2) phir bhi na samaye to poora block proportionally chhota kar do
+    if (over()) bodyEl.style.zoom = (bodyEl.offsetHeight / bodyEl.scrollHeight).toFixed(4);
+  }
+}
+render();
+</script>
+</body>
+</html>
